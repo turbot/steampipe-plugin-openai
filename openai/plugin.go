@@ -24,9 +24,10 @@ func Plugin(ctx context.Context) *plugin.Plugin {
 			IgnoreConfig: &plugin.IgnoreConfig{ShouldIgnoreErrorFunc: isNotFoundError},
 		},
 		TableMap: map[string]*plugin.Table{
-			"openai_completion": tableOpenAiCompletion(ctx),
-			"openai_file":       tableOpenAiFile(ctx),
-			"openai_model":      tableOpenAiModel(ctx),
+			"openai_completion":      tableOpenAiCompletion(ctx),
+			"openai_file":            tableOpenAiFile(ctx),
+			"openai_model":           tableOpenAiModel(ctx),
+			"openai_project_api_key": tableOpenAiProjectAPIKey(),
 		},
 	}
 	return p

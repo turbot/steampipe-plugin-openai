@@ -5,7 +5,8 @@ import (
 )
 
 type openaiConfig struct {
-	APIKey *string `hcl:"api_key"`
+	APIKey      *string `hcl:"api_key"`
+	AdminAPIKey *string `hcl:"admin_api_key"`
 }
 
 func ConfigInstance() interface{} {
