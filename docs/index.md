@@ -83,4 +83,6 @@ The OpenAI plugin will use the standard OpenAI environment variables to obtain c
 export OPENAI_API_KEY=sk-CGG8G29a47ViRhvVsCGPT8BlbkFJBvFr65mZcMJWH8fayZO8
 ```
 
+### Organization members and project API keys
 
+The [`openai_organization_member`](tables/openai_organization_member.md) and [`openai_project_api_key`](tables/openai_project_api_key.md) tables use an [OpenAI Admin API key](https://platform.openai.com/settings/organization/admin-keys). Set `OPENAI_ADMIN_KEY` in the Steampipe process environment or set `admin_api_key` in the connection. The connection setting takes precedence when specified.

@@ -1,6 +1,9 @@
 connection "openai" {
   plugin = "openai"
 
-  # Get your API key at https://beta.openai.com/account/api-keys
-  # api_key = "sk-CGG8G29a47ViRhvVsCGPT8BlbkFJBvFr65mZcMJWH8fay..."
+  # For model, file, and completion queries. Also accepts OPENAI_API_KEY.
+  # api_key = "sk-..."
+
+  # For organization member and project API key queries. Also accepts OPENAI_ADMIN_KEY.
+  # admin_api_key = "sk-admin-..."
 }
