@@ -10,7 +10,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/turbot/steampipe-plugin-sdk/v5/plugin"
+	"github.com/turbot/steampipe-plugin-sdk/v6/plugin"
 )
 
 const openAIAPIBaseURL = "https://api.openai.com/v1"
@@ -29,7 +29,7 @@ func connectAdmin(d *plugin.QueryData) (*adminClient, error) {
 		apiKey = *config.AdminAPIKey
 	}
 	if apiKey == "" {
-		return nil, errors.New("configure admin_api_key or OPENAI_ADMIN_KEY to query OpenAI project API keys")
+		return nil, errors.New("configure admin_api_key or OPENAI_ADMIN_KEY to query OpenAI admin tables")
 	}
 	return &adminClient{
 		apiKey:     apiKey,
@@ -54,7 +54,7 @@ func (c *adminClient) get(ctx context.Context, path string, params url.Values, d
 	if err != nil {
 		return err
 	}
-	defer resp.Body.Close()
+	defer func() { _ = resp.Body.Close() }()
 	if resp.StatusCode != http.StatusOK {
 		return fmt.Errorf("OpenAI GET %s: status code: %d", path, resp.StatusCode)
 	}
